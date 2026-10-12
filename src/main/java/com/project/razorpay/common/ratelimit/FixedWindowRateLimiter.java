@@ -13,11 +13,12 @@ import java.util.concurrent.TimeUnit;
 @ConditionalOnProperty(name = "app.rate-limit.method", havingValue = "fixed")
 public class FixedWindowRateLimiter implements RateLimiter {
 
+    private static final String KEY_PREFIX = "ratelimit:fixed:";
     private final StringRedisTemplate redis;
 
     @Override
     public RateLimitResult check(String key, int maxRequestAllowed, long windowSeconds) {
-        String redisKey = "ratelimit:fixed:"+key;
+        String redisKey = KEY_PREFIX+key;
 
         Long count = redis.opsForValue().increment(redisKey);
 
