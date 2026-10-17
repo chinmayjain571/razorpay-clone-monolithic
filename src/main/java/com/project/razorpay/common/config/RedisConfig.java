@@ -1,4 +1,4 @@
-package com.project.razorpay.merchant.config;
+package com.project.razorpay.common.config;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
