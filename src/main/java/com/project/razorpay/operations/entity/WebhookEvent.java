@@ -3,6 +3,7 @@ package com.project.razorpay.operations.entity;
 import com.project.razorpay.common.entity.BaseEntity;
 import com.project.razorpay.common.enums.WebhookEventStatus;
 import jakarta.persistence.*;
+import lombok.*;
 import org.hibernate.annotations.JdbcTypeCode;
 import org.hibernate.type.SqlTypes;
 
@@ -11,7 +12,12 @@ import java.util.Map;
 import java.util.UUID;
 
 @Entity
-@Table(name = "webhook_events")
+@Table(name = "webhook_event")
+@Builder
+@Getter
+@Setter
+@AllArgsConstructor
+@RequiredArgsConstructor
 public class WebhookEvent extends BaseEntity {
 
     @Id
@@ -28,6 +34,9 @@ public class WebhookEvent extends BaseEntity {
     @Column(columnDefinition = "jsonb")
     private Map<String, Object> payload;
 
+    @Column(name = "request_body", nullable = false, columnDefinition = "text")
+    private String requestBody;
+
     @Column(nullable = false)
     private String targetUrl;
 
@@ -39,6 +48,7 @@ public class WebhookEvent extends BaseEntity {
     private WebhookEventStatus status;
 
     @Column(nullable = false)
+    @Builder.Default
     private Integer attempts = 0;
 
     @Column(length = 1000)

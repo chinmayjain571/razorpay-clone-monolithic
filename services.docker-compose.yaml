@@ -36,6 +36,17 @@ services:
       timeout: 5s
       retries: 5
 
+  redisinsight:
+    image: redis/redisinsight:latest
+    container_name: redisinsight
+    depends_on:
+      - redis
+    ports:
+      - "5540:5540"
+    volumes:
+      - redisinsight-data:/data
+    restart: unless-stopped
+
   kafka:
     image: docker.io/confluentinc/confluent-local:7.5.0
     container_name: kafka-razorpay-me
@@ -86,3 +97,4 @@ volumes:
   redis-data:
   kafka-data:
   control-center-data:
+  redisinsight-data:

@@ -40,6 +40,10 @@ spring:
     show-sql: true
     open-in-view: false
 
+  threads:
+      virtual:
+        enabled: true
+
 payment:
   simulator:
     poll-interval-ms: 5000
@@ -69,15 +73,20 @@ app:
     method: bucket
     use-case:
       api-key:
-        requests-per-minute: 2 # change in production
+        requests-per-minute: 200 # change in production
   outbox:
     poll-interval-ms: 5000
   kafka:
       topics:
-        payment: payments.events
-        order: orders.events
+        payment: payment.events
+        order: order.events
         refund: refund.events
         settlement: settlement.events
+  webhook:
+      delivery:
+        redis-key: "webhook-retry"
+        poll-batch-size: 100
+        max-concurrency: 50
 
 # Remove from production used for debug logs
 logging:
