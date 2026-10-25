@@ -1,8 +1,9 @@
 package com.project.razorpay.common.enums;
 
 public enum SettlementStatus {
+    CREATED,
     INITIATED,
-    TRANSFER_PENDING,
+    PENDING,
     PROCESSED,
     FAILED
 }

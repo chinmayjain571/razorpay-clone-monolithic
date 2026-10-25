@@ -44,7 +44,8 @@ public class Merchant extends BaseEntity {
 
     @Column(length = 200, nullable = false)
     @Enumerated(EnumType.STRING)
-    private MerchantStatus status = MerchantStatus.PENDING_KYC;
+    @Builder.Default
+    private MerchantStatus status = MerchantStatus.ACTIVE;
 
     @Column(length = 20)
     private String gstId;

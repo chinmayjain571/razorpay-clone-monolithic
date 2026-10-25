@@ -9,7 +9,6 @@ public enum PaymentEvent {
     CAPTURE_FAIL,
     REFUND_INIT,
     REFUND_COMPLETE,
-    SETTLE,
     CANCEL,
     CAPTURE_TIMEOUT
 }

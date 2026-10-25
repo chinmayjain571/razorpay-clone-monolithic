@@ -62,6 +62,14 @@ payment:
         max-delay-seconds: 10
         success-rate: 80
 
+settlement:
+  simulator:
+    poll-interval-ms: 5000
+    chaos-mode: SUCCESS
+    min-delay-seconds: 2
+    max-delay-seconds: 8
+    success-rate: 90
+
 vault:
   master-key: ${VAULT_MASTER_KEY}
 
